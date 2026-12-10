@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in the ring $\\mathbb{Z}[[x]]$ of formal power series. Take $A(x)=\\sum_{n\\ge 1}a(n)x^n$ with $a(1)=1$, so its constant coefficient is zero.",
+      "id": "series_normalization",
+      "lean_fragment": "∀ A : PowerSeries ℤ,\n    constantCoeff A = 0 →\n    coeff 1 A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series satisfies the formal composition equation\n$$\nA\\bigl(A(x)^2-x^2\\bigr)=4A(x)^3.\n$$",
+      "id": "formal_composition",
+      "lean_fragment": "A.subst (A ^ 2 - X ^ 2) = 4 * A ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)=[x^n]A(x)$ be the coefficients of the normalized generating series for OEIS A389542. Prove that for every natural number $n>1$",
+      "id": "coefficient_and_index_range",
+      "lean_fragment": "∀ n : ℕ, 1 < n →\n      (coeff n A % 4 = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "one has $a(n)\\equiv 2\\pmod{4}$ if $n=2^k+1$ for some integer $k\\ge 0$",
+      "id": "dyadic_indices",
+      "lean_fragment": "(coeff n A % 4 = 2 ↔ ∃ k : ℕ, n = 2 ^ k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $4\\mid a(n)$ at every other index.",
+      "id": "complementary_indices",
+      "lean_fragment": "(coeff n A % 4 = 0 ↔ ¬ ∃ k : ℕ, n = 2 ^ k + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5314645369190cec764099fd87837f4b88b65e29",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the complete coefficient classification after giving the normalization and composition equation. It quantifies over all indices greater than one and encodes both residue cases.",
+      "credit": "Paul D. Hanna posed the conjecture in the COMMENTS of OEIS A389542. The pinned TrureTuring declarations give normalized existence and uniqueness and prove the coefficient classification.",
+      "motivation": "The defining composition equation determines a normalized integer series. Its coefficients are predicted to have just two residues modulo four above degree one, with the nonzero residue on a sparse family of indices.",
+      "statement": "Let $a(n)=[x^n]A(x)$ be the coefficients of the normalized generating series for OEIS A389542. Prove that for every natural number $n>1$, one has $a(n)\\equiv 2\\pmod{4}$ if $n=2^k+1$ for some integer $k\\ge 0$, and $4\\mid a(n)$ at every other index.",
+      "title": "Hanna’s modulo 4 coefficient conjecture for OEIS A389542"
+    },
+    "zh": {
+      "contribution": "冻结命题明确给出归一化和复合方程，并对所有大于一的自然数下标同时形式化两个余数判定，保留完整分类。",
+      "credit": "Paul D. Hanna 在 OEIS A389542 的 COMMENTS 栏提出猜想。固定版本的 TrureTuring 声明确认归一化级数的存在和唯一性，并证明完整的系数分类。",
+      "motivation": "归一化整数系数形式幂级数由复合方程确定。猜想指出，次数大于一的系数只有两种模四余数，其中非零余数仅出现在比二的幂大一的下标。",
+      "statement": "设 $a(n)=[x^n]A(x)$ 为 OEIS A389542 的归一化生成级数的系数。证明对每个大于 $1$ 的自然数 $n$，若 $n=2^k+1$ 对某个非负整数 $k$ 成立，则 $a(n)\\equiv 2\\pmod{4}$。其余下标均有 $4\\mid a(n)$。",
+      "title": "Hanna 关于 OEIS A389542 系数模 4 的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121109-FB7B-oeis-a389542-quadratic-square-reversion-mod-four",
+  "review_scope": {
+    "boundary_cases": "Degrees zero and one are outside the residue conclusion and provide normalization data. At n = 2 the witness k = 0 is allowed, and n = 4 is already in the complementary branch.",
+    "correspondence": {
+      "conclusion": "The residue is two precisely at indices one above a nonnegative power of two. At exactly the complementary indices the coefficient is divisible by four.",
+      "correspondence": "The original two implications exhaust complementary cases. Since zero and two are distinct residues modulo four, the two original clauses are equivalent to the two frozen biconditionals. Normalized existence and uniqueness identify the quantified series with the original one.",
+      "definitions": "Write the integer formal series as a sum beginning at degree one. Its coefficient a(n) is coeff n A. The inner series in the composition is A squared minus X squared.",
+      "hypotheses": "The series has constant coefficient zero, degree-one coefficient one and the specified formal composition equality. The coefficient bounds are n > 1 and the nonnegative witness k represented by a natural number.",
+      "reviewer": "site-review-mzjbvvgnLsGcVpKJT2EZBS7leK1w5XePQlRHzkKkN8U",
+      "scope": "This review covers the full single conjecture in COMMENTS, including both residue cases and the full unbounded index range. FORMULA (2) and (3) are stated identities, and the displayed coefficient expansion provides normalization and examples.",
+      "source_statement": "The sole conjecture in OEIS A389542 COMMENTS asks for the coefficient residue modulo four for every n greater than one. FORMULA (1) gives the series equation and EXAMPLE gives the linear normalization."
+    },
+    "dependencies": "The target uses Mathlib power-series substitution. The proposed solution uses the pinned generating_unique, the coefficient definition a, and hanna_conjecture for the full positive direction.",
+    "domains": "A is a formal power series with coefficients in the integers. Both coefficient indices n and dyadic witnesses k are natural numbers, and % 4 is applied to the integer coefficient.",
+    "nonvacuity": "At TrureTuring commit 1161e97e2525bf5f234321685d4420c8c52f30a4, generating_equation witnesses all three hypotheses simultaneously and generating_unique identifies any series satisfying them.",
+    "preparer": "site-publication-5314645369190cec764099fd87837f4b88b65e29",
+    "reviewer": "site-review-mzjbvvgnLsGcVpKJT2EZBS7leK1w5XePQlRHzkKkN8U",
+    "source_sha256": "1e3ba28e9b45ab6b6f55835bf1abd98481cd81dd1d908850d42a590cad6c5df6",
+    "target_digest": "baf03d0fe5595037d87d353a11cd1f443662a73f3ecf206ce4921f11a411514f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A389542, COMMENTS (%C), sole conjecture: “Conjecture: for n > 1, a(n) == 2 (mod 4) if n = 2^k + 1 (for some k >= 0) otherwise a(n) is divisible by 4.” The series is specified in FORMULA (%F) (1), with its normalization in EXAMPLE (%e).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the congruence conjecture in OEIS A389542. At TrureTuring commit 1161e97e2525bf5f234321685d4420c8c52f30a4, hanna_conjecture proves both residue cases for every index greater than one. The declarations generating_equation and generating_unique identify its series with the normalized OEIS series.",
+    "revision": "5314645369190cec764099fd87837f4b88b65e29",
+    "sha256": "1e3ba28e9b45ab6b6f55835bf1abd98481cd81dd1d908850d42a590cad6c5df6"
+  },
+  "source_digest": "1e3ba28e9b45ab6b6f55835bf1abd98481cd81dd1d908850d42a590cad6c5df6",
+  "sources": {
+    "README.md": {
+      "sha256": "1e3ba28e9b45ab6b6f55835bf1abd98481cd81dd1d908850d42a590cad6c5df6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    constantCoeff A = 0 →\n    coeff 1 A = 1 →\n    A.subst (A ^ 2 - X ^ 2) = 4 * A ^ 3 →\n    ∀ n : ℕ, 1 < n →\n      (coeff n A % 4 = 2 ↔ ∃ k : ℕ, n = 2 ^ k + 1) ∧\n      (coeff n A % 4 = 0 ↔ ¬ ∃ k : ℕ, n = 2 ^ k + 1)\n",
+    "state": "preparing",
+    "target_digest": "baf03d0fe5595037d87d353a11cd1f443662a73f3ecf206ce4921f11a411514f"
+  },
+  "target_id": "proposition"
+}
