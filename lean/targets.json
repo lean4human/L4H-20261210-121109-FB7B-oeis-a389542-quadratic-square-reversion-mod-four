@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121109-FB7B-oeis-a389542-quadratic-square-reversion-mod-four",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)=[x^n]A(x)$ be the coefficients of the normalized generating series for OEIS A389542. Prove that for every natural number $n>1$, one has $a(n)\\equiv 2\\pmod{4}$ if $n=2^k+1$ for some integer $k\\ge 0$, and $4\\mid a(n)$ at every other index.",
+          "title": "Hanna’s modulo 4 coefficient conjecture for OEIS A389542",
+          "value": "The conjecture classifies the residue modulo $4$ at every index greater than one. Only the indices one more than a power of two have a nonzero residue."
+        },
+        "zh": {
+          "statement": "设 $a(n)=[x^n]A(x)$ 为 OEIS A389542 的归一化生成级数的系数。证明对每个大于 $1$ 的自然数 $n$，若 $n=2^k+1$ 对某个非负整数 $k$ 成立，则 $a(n)\\equiv 2\\pmod{4}$。其余下标均有 $4\\mid a(n)$。",
+          "title": "Hanna 关于 OEIS A389542 系数模 4 的猜想",
+          "value": "猜想给出了所有大于 $1$ 的下标处系数的模 $4$ 余数。只有比 $2$ 的某个非负整数次幂大 $1$ 的下标对应非零余数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A389542, COMMENTS (%C), sole conjecture: “Conjecture: for n > 1, a(n) == 2 (mod 4) if n = 2^k + 1 (for some k >= 0) otherwise a(n) is divisible by 4.” The series is specified in FORMULA (%F) (1), with its normalization in EXAMPLE (%e).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the congruence conjecture in OEIS A389542. At TrureTuring commit 1161e97e2525bf5f234321685d4420c8c52f30a4, hanna_conjecture proves both residue cases for every index greater than one. The declarations generating_equation and generating_unique identify its series with the normalized OEIS series.",
+        "revision": "5314645369190cec764099fd87837f4b88b65e29",
+        "sha256": "1e3ba28e9b45ab6b6f55835bf1abd98481cd81dd1d908850d42a590cad6c5df6"
+      },
+      "state": "preparing",
+      "target_digest": "baf03d0fe5595037d87d353a11cd1f443662a73f3ecf206ce4921f11a411514f"
+    }
+  }
 }
