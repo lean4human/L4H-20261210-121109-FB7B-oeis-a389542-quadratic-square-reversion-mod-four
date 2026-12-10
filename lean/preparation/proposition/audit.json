@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degrees zero and one serve as normalization data. The congruence conclusion applies only at natural indices strictly greater than one.",
+      "clause": "series_normalization",
+      "conclusion": "The normalization selects the series to which the residue classification applies. The target treats normalization as assumptions on A.",
+      "definitions": "Starting the formal sum at degree one means that the constant coefficient is zero. The degree-one coefficient is a(1), which is one.",
+      "dependencies": "PowerSeries over the integers provides the formal series and its coefficient maps. Pinned generating_unique identifies any series with this normalization and equation.",
+      "hypotheses": "Both normalizing assumptions come from the original generating series. The FORMULA lead-in gives the sum starting at degree one, and the EXAMPLE starts with x of coefficient one.",
+      "nonvacuity": "The pinned generating_equation supplies a witness with constant coefficient zero, degree-one coefficient one and the defining equation.",
+      "quantifiers": "The target quantifies over every integer formal power series A and restricts that quantification by the stated normalization and defining equation.",
+      "scope_and_credit": "OEIS A389542 FORMULA and EXAMPLE supply the normalization. The existence and uniqueness declarations used to identify the series belong to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Substitution requires the zero constant coefficient of the inner series and uses no analytic convergence or condition on a numerical value of x.",
+      "clause": "formal_composition",
+      "conclusion": "The equality compares whole formal series, hence all coefficients. It is the defining hypothesis for the subsequent residue classification.",
+      "definitions": "Lean X denotes the indeterminate x. The call to subst applies outer A to the inner difference A squared minus X squared, with four times A cubed on the right.",
+      "dependencies": "The frozen target imports Mathlib power-series substitution. The pinned generating_unique has the identical directed equation as its third premise.",
+      "hypotheses": "The inner series has zero constant coefficient because A and X do. This makes the displayed substitution meaningful in the formal series ring.",
+      "nonvacuity": "The pinned generating_equation theorem supplies the defining equality for generatingSeries together with its two normalizing coefficients.",
+      "quantifiers": "The substitution equality is a hypothesis on the same arbitrary normalized series A for which the coefficient claims are universally quantified.",
+      "scope_and_credit": "OEIS A389542 FORMULA (1) supplies precisely this equality. FORMULA (2) and the inverse identity (3) are stated identities for the same series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The OEIS offset starts at one, while the conjecture starts at two. The frozen strict inequality excludes both zero and one.",
+      "clause": "coefficient_and_index_range",
+      "conclusion": "The coefficient addressed by each of the two residue branches is a(n) of the same normalized generating series, at the same n.",
+      "definitions": "The extraction [x^n]A(x) is the integer coefficient of degree n, written coeff n A in Lean. The residue operator therefore acts on integers.",
+      "dependencies": "The coefficient function agrees with the pinned definition a n = coeff n generatingSeries after applying normalized uniqueness.",
+      "hypotheses": "The three conditions on A remain in force for each n, and 1 < n is the only additional hypothesis on a coefficient index.",
+      "nonvacuity": "Once generating_equation provides A, the first admitted index is two. The original expansion gives its coefficient as two.",
+      "quantifiers": "Every natural n strictly greater than one is included. The bound on n applies to both residue equivalences, with no finite upper cutoff.",
+      "scope_and_credit": "The universal bound appears in the sole COMMENTS conjecture of Paul D. Hanna. The pinned theorem hanna_conjecture uses the same natural index and bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent k = 0 gives n = 2, and k = 1 gives n = 3. The example lists coefficients two and ten at these indices, both with remainder two.",
+      "clause": "dyadic_indices",
+      "conclusion": "The source gives remainder two at each special index. Its complementary case forces remainder zero elsewhere, so remainder two also implies the special-index condition.",
+      "definitions": "The special indices are 2 raised to k, with one then added. The integer congruence to two modulo positive four is equivalent to remainder two.",
+      "dependencies": "The integer residues zero and two are distinct modulo four. The converse uses the complementary source clause and elementary arithmetic of remainders.",
+      "hypotheses": "The special-index condition and the common normalization, equation and n > 1 bound are sufficient for the forward mathematical implication in the source.",
+      "nonvacuity": "Pinned generating_equation supplies the normalized series and n = 2 with k = 0 instantiates the special-index branch.",
+      "quantifiers": "For every natural index n greater than one, an existential natural k is equivalent to the source quantifier over nonnegative integer exponents.",
+      "scope_and_credit": "The first part of Hanna’s single COMMENTS conjecture is the special-index half of the classification. The pinned hanna_conjecture records the full equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index n = 4 is the first complementary index under the common bound. The original example gives a(4) = 64, which is divisible by four.",
+      "clause": "complementary_indices",
+      "conclusion": "The source gives divisibility by four at every complementary index. The special branch has remainder two, so remainder zero in turn excludes that branch.",
+      "definitions": "For the integer coefficient coeff n A, divisibility by four is equivalent to the remainder being zero. The negation scopes over the entire existential condition.",
+      "dependencies": "The complement uses negation of the existential dyadic-index condition. Its converse follows from the special residue being incompatible with remainder zero.",
+      "hypotheses": "This branch uses the same normalized series and n > 1 restriction, with the absence of any special-index witness specifying the complementary case.",
+      "nonvacuity": "The pinned generating_equation supplies an admissible series. The index four lies in the complementary branch because three is not a power of two.",
+      "quantifiers": "For every natural index n greater than one, the complementary branch means there exists no natural exponent k yielding n = 2^k + 1.",
+      "scope_and_credit": "The last part of Hanna’s COMMENTS sentence is the complementary half of the same conjecture. The pinned hanna_conjecture includes its equivalence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5188efa45f0146a8af724cf4f37a47518f9a0c6631131c65d2710cf61101304b",
+  "repository": "lean4human/L4H-20261210-121109-FB7B-oeis-a389542-quadratic-square-reversion-mod-four",
+  "reviewer_operation": "site-review-mzjbvvgnLsGcVpKJT2EZBS7leK1w5XePQlRHzkKkN8U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README statements and assumptions account for the entire single conjecture in the OEIS A389542 COMMENTS entry. The rows cover coefficient extraction from the normalized integer formal series, FORMULA (1), the unrestricted natural index range n > 1, the nonnegative exponent and residue two, and divisibility by four on the entire complement. FORMULA (2) and (3), examples, coefficient code and cross-references contain no further independent question. The frozen target retains both exhaustive branches, and the pinned generating_equation and generating_unique identify its normalized series with the series in the entry.",
+  "source_digest": "1e3ba28e9b45ab6b6f55835bf1abd98481cd81dd1d908850d42a590cad6c5df6",
+  "target_id": "proposition"
+}
