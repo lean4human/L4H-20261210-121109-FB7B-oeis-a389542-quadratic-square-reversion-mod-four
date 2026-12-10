@@ -24,6 +24,30 @@
           "value": "猜想给出了所有大于 $1$ 的下标处系数的模 $4$ 余数。只有比 $2$ 的某个非负整数次幂大 $1$ 的下标对应非零余数。"
         }
       },
+      "review": {
+        "boundary_cases": "Degrees zero and one are outside the residue conclusion and provide normalization data. At n = 2 the witness k = 0 is allowed, and n = 4 is already in the complementary branch.",
+        "correspondence": {
+          "conclusion": "The residue is two precisely at indices one above a nonnegative power of two. At exactly the complementary indices the coefficient is divisible by four.",
+          "correspondence": "The original two implications exhaust complementary cases. Since zero and two are distinct residues modulo four, the two original clauses are equivalent to the two frozen biconditionals. Normalized existence and uniqueness identify the quantified series with the original one.",
+          "definitions": "Write the integer formal series as a sum beginning at degree one. Its coefficient a(n) is coeff n A. The inner series in the composition is A squared minus X squared.",
+          "hypotheses": "The series has constant coefficient zero, degree-one coefficient one and the specified formal composition equality. The coefficient bounds are n > 1 and the nonnegative witness k represented by a natural number.",
+          "reviewer": "site-review-mzjbvvgnLsGcVpKJT2EZBS7leK1w5XePQlRHzkKkN8U",
+          "scope": "This review covers the full single conjecture in COMMENTS, including both residue cases and the full unbounded index range. FORMULA (2) and (3) are stated identities, and the displayed coefficient expansion provides normalization and examples.",
+          "source_statement": "The sole conjecture in OEIS A389542 COMMENTS asks for the coefficient residue modulo four for every n greater than one. FORMULA (1) gives the series equation and EXAMPLE gives the linear normalization."
+        },
+        "dependencies": "The target uses Mathlib power-series substitution. The proposed solution uses the pinned generating_unique, the coefficient definition a, and hanna_conjecture for the full positive direction.",
+        "domains": "A is a formal power series with coefficients in the integers. Both coefficient indices n and dyadic witnesses k are natural numbers, and % 4 is applied to the integer coefficient.",
+        "evidence": {
+          "audit_sha256": "96eca01b233db369bde27b66c475828b5df7c6fc598340b10c5530fafbd6ed9b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5188efa45f0146a8af724cf4f37a47518f9a0c6631131c65d2710cf61101304b"
+        },
+        "nonvacuity": "At TrureTuring commit 1161e97e2525bf5f234321685d4420c8c52f30a4, generating_equation witnesses all three hypotheses simultaneously and generating_unique identifies any series satisfying them.",
+        "preparer": "site-publication-5314645369190cec764099fd87837f4b88b65e29",
+        "reviewer": "site-review-mzjbvvgnLsGcVpKJT2EZBS7leK1w5XePQlRHzkKkN8U",
+        "source_sha256": "1e3ba28e9b45ab6b6f55835bf1abd98481cd81dd1d908850d42a590cad6c5df6",
+        "target_digest": "baf03d0fe5595037d87d353a11cd1f443662a73f3ecf206ce4921f11a411514f"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "5314645369190cec764099fd87837f4b88b65e29",
         "sha256": "1e3ba28e9b45ab6b6f55835bf1abd98481cd81dd1d908850d42a590cad6c5df6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "baf03d0fe5595037d87d353a11cd1f443662a73f3ecf206ce4921f11a411514f"
     }
   }
